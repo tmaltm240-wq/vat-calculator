@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>부가가치세 계산기</title>
+  <style>
+    body { font-family: 'Arial', sans-serif; padding: 30px; max-width: 500px; margin: auto; }
+    .vat-box{padding:18px;border:1px solid #e5e7eb;border-radius:12px}
+    .vat-box h3{margin:0 0 12px}
+    .vat-box label{display:block;margin:10px 0 6px;font-weight:600}
+    .vat-box input,.vat-box select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px}
+    .vat-box button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:#2563eb;color:#fff}
+    .vat-result{margin-top:14px;padding:12px;background:#f9fafb;border-radius:10px;line-height:1.8}
+  </style>
+</head>
+<body>
+  <h2>💡 부가가치세 계산기</h2>
+  <div class="vat-box">
+    <h3>금액을 입력하고 부가세 포함 여부를 선택하세요</h3>
+    <label>금액(원)</label>
+    <input id="vatAmount" type="number" placeholder="예: 1000000" />
+    
+    <label>부가세 포함 여부</label>
+    <select id="vatType">
+      <option value="included">부가세 포함(총액)</option>
+      <option value="excluded">부가세 별도(공급가)</option>
+    </select>
+    
+    <button id="vatBtn" type="button">계산하기</button>
+    
+    <div class="vat-result" id="vatResult" style="display:none;">
+      <div>공급가액: <b id="supply"></b> 원</div>
+      <div>부가세(10%): <b id="vat"></b> 원</div>
+      <div>총액: <b id="total"></b> 원</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('vatBtn').addEventListener('click', calcVAT);
+
+    function calcVAT(){
+      const amount = Number(document.getElementById('vatAmount').value);
+      const type = document.getElementById('vatType').value;
+
+      if(!amount || amount <= 0){
+        alert('금액을 입력해주세요.');
+        return;
+      }
+
+      let supply, vat, total;
+
+      if(type === 'included'){
+        supply = Math.round(amount / 1.1);
+        vat = amount - supply;
+        total = amount;
+      } else {
+        supply = amount;
+        vat = Math.round(supply * 0.1);
+        total = supply + vat;
+      }
+
+      document.getElementById('supply').innerText = supply.toLocaleString();
+      document.getElementById('vat').innerText = vat.toLocaleString();
+      document.getElementById('total').innerText = total.toLocaleString();
+      document.getElementById('vatResult').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
